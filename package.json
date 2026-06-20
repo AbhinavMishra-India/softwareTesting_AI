@@ -1,0 +1,43 @@
+{
+  "name": "ai-software-testing-framework",
+  "version": "1.0.0",
+  "description": "Production-ready project skeleton for an AI-powered software testing framework using Playwright, Ollama, and SQLite.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "cli": "node app.js",
+    "start": "node src/index.js",
+    "discover": "node scripts/runApplicationDiscovery.js",
+    "plan:tests": "node scripts/runTestPlanning.js",
+    "generate:tests": "node scripts/runTestGeneration.js",
+    "execute:tests": "node scripts/runExecution.js",
+    "analyze:failure": "node scripts/runFailureAnalysis.js",
+    "test": "npm run test:e2e",
+    "test:e2e": "playwright test",
+    "test:generated": "playwright test --config playwright.generated.config.js",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "check": "node --check app.js && node --check src/index.js && node --check src/config/env.js && node --check src/config/index.js && node --check src/ai/ollamaClient.js && node --check src/database/sqliteDatabase.js && node --check src/database/discoverySchema.js && node --check src/agents/applicationDiscoveryAgent.js && node --check src/agents/testPlanningAgent.js && node --check src/agents/testGeneratorAgent.js && node --check src/agents/executionAgent.js && node --check src/agents/uiFailureAnalysisAgent.js && node --check scripts/runApplicationDiscovery.js && node --check scripts/runTestPlanning.js && node --check scripts/runTestGeneration.js && node --check scripts/runExecution.js && node --check scripts/runFailureAnalysis.js && node --check playwright.config.js && node --check playwright.generated.config.js",
+    "setup:browsers": "playwright install",
+    "clean": "node scripts/clean.js"
+  },
+  "keywords": [
+    "ai-testing",
+    "playwright",
+    "ollama",
+    "sqlite",
+    "software-testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.61.0",
+    "axios": "^1.18.0",
+    "dotenv": "^17.4.2",
+    "playwright": "^1.61.0",
+    "sqlite3": "^6.0.1"
+  }
+}
